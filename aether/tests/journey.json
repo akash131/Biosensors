@@ -1,0 +1,43 @@
+{
+ "steps": [
+  {
+   "goto": "/workspace/",
+   "wait": 3000,
+   "expect": "Biosensor monitoring",
+   "shot": "01-overview",
+   "say": "overview opens signed in"
+  },
+  {
+   "goto": "/workspace/#/g/readings",
+   "wait": 3000,
+   "click": "Record a blood pressure reading",
+   "fill": {
+    "systolic": "138",
+    "diastolic": "86",
+    "pulse": "74",
+    "timestamp": "2026-11-29T20:30"
+   },
+   "submit": true,
+   "expect": "Done.",
+   "timeout": 60000,
+   "shot": "02-recorded",
+   "say": "record a blood pressure reading through the owner API"
+  },
+  {
+   "goto": "/workspace/?v=2#/g/analytics",
+   "wait": 4000,
+   "expect": "Elevated Blood Pressure",
+   "timeout": 60000,
+   "shot": "03-metrics",
+   "say": "clinical metrics and insights from seven days of readings"
+  },
+  {
+   "goto": "/workspace/?v=3#/g/readings",
+   "wait": 4000,
+   "expect": "seated",
+   "timeout": 60000,
+   "shot": "04-readings",
+   "say": "readings by sensor type"
+  }
+ ]
+}

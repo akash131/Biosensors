@@ -1,0 +1,753 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Aether Biosensor Hub API",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/readings/glucose": {
+   "get": {
+    "operationId": "list_glucose",
+    "summary": "Glucose (CGM) readings",
+    "tags": [
+     "readings"
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 100
+      }
+     },
+     {
+      "name": "start_time",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "end_time",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "record_glucose",
+    "summary": "Record a glucose (cgm) reading",
+    "tags": [
+     "readings"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "value": {
+          "type": "number",
+          "description": "mg/dL"
+         },
+         "unit": {
+          "type": "string",
+          "enum": [
+           "mg/dL"
+          ]
+         },
+         "trend": {
+          "type": "string",
+          "enum": [
+           "flat",
+           "rising",
+           "falling",
+           "rising_quickly",
+           "falling_quickly"
+          ]
+         },
+         "timestamp": {
+          "type": "string",
+          "description": "reading time (ISO 8601)",
+          "format": "date-time"
+         }
+        },
+        "required": [
+         "value",
+         "timestamp"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/readings/glucose/latest": {
+   "get": {
+    "operationId": "latest_glucose",
+    "summary": "Latest glucose (cgm)",
+    "tags": [
+     "readings"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/readings/oximeter": {
+   "get": {
+    "operationId": "list_oximeter",
+    "summary": "Pulse oximetry readings",
+    "tags": [
+     "readings"
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 100
+      }
+     },
+     {
+      "name": "start_time",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "end_time",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "record_oximeter",
+    "summary": "Record a pulse oximetry reading",
+    "tags": [
+     "readings"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "spo2": {
+          "type": "number",
+          "description": "%"
+         },
+         "pulse_rate": {
+          "type": "number",
+          "description": "bpm"
+         },
+         "perfusion_index": {
+          "type": "number"
+         },
+         "timestamp": {
+          "type": "string",
+          "description": "reading time (ISO 8601)",
+          "format": "date-time"
+         }
+        },
+        "required": [
+         "spo2",
+         "pulse_rate",
+         "timestamp"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/readings/oximeter/latest": {
+   "get": {
+    "operationId": "latest_oximeter",
+    "summary": "Latest pulse oximetry",
+    "tags": [
+     "readings"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/readings/blood_pressure": {
+   "get": {
+    "operationId": "list_blood_pressure",
+    "summary": "Blood pressure readings",
+    "tags": [
+     "readings"
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 100
+      }
+     },
+     {
+      "name": "start_time",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "end_time",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "record_blood_pressure",
+    "summary": "Record a blood pressure reading",
+    "tags": [
+     "readings"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "systolic": {
+          "type": "number",
+          "description": "mmHg"
+         },
+         "diastolic": {
+          "type": "number",
+          "description": "mmHg"
+         },
+         "pulse": {
+          "type": "number",
+          "description": "bpm"
+         },
+         "position": {
+          "type": "string",
+          "enum": [
+           "seated",
+           "standing",
+           "supine"
+          ]
+         },
+         "arm": {
+          "type": "string",
+          "enum": [
+           "left",
+           "right"
+          ]
+         },
+         "timestamp": {
+          "type": "string",
+          "description": "reading time (ISO 8601)",
+          "format": "date-time"
+         }
+        },
+        "required": [
+         "systolic",
+         "diastolic",
+         "timestamp"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/readings/blood_pressure/latest": {
+   "get": {
+    "operationId": "latest_blood_pressure",
+    "summary": "Latest blood pressure",
+    "tags": [
+     "readings"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/readings/ecg": {
+   "get": {
+    "operationId": "list_ecg",
+    "summary": "ECG rhythm strip readings",
+    "tags": [
+     "readings"
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 100
+      }
+     },
+     {
+      "name": "start_time",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "end_time",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "record_ecg",
+    "summary": "Record a ecg rhythm strip reading",
+    "tags": [
+     "readings"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "heart_rate": {
+          "type": "number",
+          "description": "bpm"
+         },
+         "rhythm": {
+          "type": "string",
+          "enum": [
+           "normal_sinus_rhythm",
+           "atrial_fibrillation",
+           "bradycardia",
+           "tachycardia",
+           "unclassified"
+          ]
+         },
+         "classification": {
+          "type": "string",
+          "enum": [
+           "normal",
+           "possible_afib",
+           "unreadable"
+          ]
+         },
+         "duration_seconds": {
+          "type": "number"
+         },
+         "timestamp": {
+          "type": "string",
+          "description": "reading time (ISO 8601)",
+          "format": "date-time"
+         }
+        },
+        "required": [
+         "heart_rate",
+         "timestamp"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/readings/ecg/latest": {
+   "get": {
+    "operationId": "latest_ecg",
+    "summary": "Latest ecg rhythm strip",
+    "tags": [
+     "readings"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/readings/spirometer": {
+   "get": {
+    "operationId": "list_spirometer",
+    "summary": "Spirometry readings",
+    "tags": [
+     "readings"
+    ],
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 100
+      }
+     },
+     {
+      "name": "start_time",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "end_time",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   },
+   "post": {
+    "operationId": "record_spirometer",
+    "summary": "Record a spirometry reading",
+    "tags": [
+     "readings"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "fev1": {
+          "type": "number",
+          "description": "L"
+         },
+         "fvc": {
+          "type": "number",
+          "description": "L"
+         },
+         "pef": {
+          "type": "number",
+          "description": "L/s"
+         },
+         "fev1_percent_predicted": {
+          "type": "number",
+          "description": "%"
+         },
+         "timestamp": {
+          "type": "string",
+          "description": "reading time (ISO 8601)",
+          "format": "date-time"
+         }
+        },
+        "required": [
+         "fev1",
+         "fvc",
+         "timestamp"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/readings/spirometer/latest": {
+   "get": {
+    "operationId": "latest_spirometer",
+    "summary": "Latest spirometry",
+    "tags": [
+     "readings"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/analytics/summary": {
+   "get": {
+    "operationId": "analytics_summary",
+    "summary": "Clinical metrics (time in range, GMI, blood pressure, heart rate, SpO2, lung function)",
+    "tags": [
+     "analytics"
+    ],
+    "parameters": [
+     {
+      "name": "days",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 14
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/analytics/insights": {
+   "get": {
+    "operationId": "analytics_insights",
+    "summary": "Health insights and recommendations",
+    "tags": [
+     "analytics"
+    ],
+    "parameters": [
+     {
+      "name": "days",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "default": 14
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/stats": {
+   "get": {
+    "operationId": "stats",
+    "summary": "Data store statistics",
+    "tags": [
+     "analytics"
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/export/glucose": {
+   "get": {
+    "operationId": "export_glucose",
+    "summary": "Export glucose (cgm)",
+    "tags": [
+     "export"
+    ],
+    "parameters": [
+     {
+      "name": "format",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json",
+        "csv",
+        "fhir"
+       ],
+       "default": "json"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/export/oximeter": {
+   "get": {
+    "operationId": "export_oximeter",
+    "summary": "Export pulse oximetry",
+    "tags": [
+     "export"
+    ],
+    "parameters": [
+     {
+      "name": "format",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json",
+        "csv",
+        "fhir"
+       ],
+       "default": "json"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/export/blood_pressure": {
+   "get": {
+    "operationId": "export_blood_pressure",
+    "summary": "Export blood pressure",
+    "tags": [
+     "export"
+    ],
+    "parameters": [
+     {
+      "name": "format",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json",
+        "csv",
+        "fhir"
+       ],
+       "default": "json"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/export/ecg": {
+   "get": {
+    "operationId": "export_ecg",
+    "summary": "Export ecg rhythm strip",
+    "tags": [
+     "export"
+    ],
+    "parameters": [
+     {
+      "name": "format",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json",
+        "csv",
+        "fhir"
+       ],
+       "default": "json"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  },
+  "/export/spirometer": {
+   "get": {
+    "operationId": "export_spirometer",
+    "summary": "Export spirometry",
+    "tags": [
+     "export"
+    ],
+    "parameters": [
+     {
+      "name": "format",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "json",
+        "csv",
+        "fhir"
+       ],
+       "default": "json"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK"
+     }
+    }
+   }
+  }
+ }
+}

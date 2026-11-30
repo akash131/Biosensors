@@ -1,0 +1,9 @@
+biosensor-hub owner <- akash131/Biosensors@claude/add-biosensor-integration-Acj2P 34a1a7b0e (GHX00 2026-11-29: home is a clone of the owner repo; Aether layer in aether/, deploy/, aether.run.json)
+other owner branches (commits not in the default branch):
+branches: only the default branch exists.
+run: the owner REST server (biosensors.api.server:create_app, uvicorn :24936) from the build copy made by aether/patches/build.sh, with the owner SQLite store at $RUNTIME/data/biosensors.db (the owner storage backends are SQLite/file/memory; no Postgres, PG port 24939 unused). No aether/api.py was needed. The gate routes /readings, /analytics, /alerts, /devices, /export, /stats; the workspace uses aether/api-doc/openapi.json (typed bodies per sensor; the owner server takes an untyped dict).
+build-copy fixes (owner tree unchanged): biosensors.export did not export get_exporter (every /export call failed); AnalyticsEngine failed on readings stored with a UTC offset (all analytics returned 500 after one such reading).
+owner gaps: /alerts returns a fixed empty list; /devices lists only devices stored by the library (the REST server has no device registration); the store is single-person (no patient or subject field).
+seed: aether/tests/seed_example.py (7 days: 337 CGM glucose, 84 SpO2, 14 blood pressure, 7 ECG, 7 spirometry). e2e adds one ECG reading per run.
+owner tests (copy of tests/ in $RUNTIME/testrun): 28 passed.
+patches to owner code in this home: none.

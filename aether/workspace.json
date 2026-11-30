@@ -1,0 +1,19 @@
+{
+ "name": "Aether Biosensor Hub",
+ "openapi": "/workspace/openapi.json",
+ "home": {
+  "title": "Biosensor monitoring",
+  "intro": "Continuous glucose, pulse oximetry, blood pressure, ECG and spirometry readings with clinical metrics and health insights."
+ },
+ "order": [
+  "readings",
+  "analytics",
+  "export"
+ ],
+ "groups": {
+  "readings": "Readings",
+  "analytics": "Metrics and insights",
+  "export": "Export"
+ },
+ "maxColumns": 8
+}

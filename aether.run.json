@@ -1,0 +1,21 @@
+{
+  "slug": "biosensor-hub",
+  "name": "Aether Biosensor Hub",
+  "start": "deploy/run.sh start",
+  "stop": "deploy/run.sh stop",
+  "status": "deploy/run.sh status",
+  "health": "http://127.0.0.1:24935/healthz",
+  "ready": "http://127.0.0.1:24935/readyz",
+  "ui": "http://127.0.0.1:24935/",
+  "open_url": "http://127.0.0.1:24935/auth/oidc/start",
+  "console_path": "/apps/biosensor-hub/",
+  "ports": {
+    "gate": 24935,
+    "api": 24936
+  },
+  "requires": [
+    "aether-id",
+    "ollama"
+  ],
+  "storage": "SQLite at runtime/biosensor-hub/data/biosensors.db (owner storage backend)"
+}
